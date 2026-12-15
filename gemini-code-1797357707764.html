@@ -1,0 +1,1318 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚀 Вебквест: Місія «Врятувати Презентацію» (5 клас)</title>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #4f46e5 0%, #9333ea 50%, #ec4899 100%);
+            --card-bg: #ffffff;
+            --primary: #7c3aed;
+            --accent-orange: #f97316;
+            --accent-cyan: #06b6d4;
+            --accent-green: #10b981;
+            --text-dark: #1e1b4b;
+            --radius: 22px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: var(--bg-gradient);
+            min-height: 100vh;
+            color: var(--text-dark);
+            padding: 16px;
+            line-height: 1.55;
+        }
+
+        .app-container {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        /* Шапка */
+        .quest-header {
+            text-align: center;
+            color: #ffffff;
+            margin-bottom: 20px;
+        }
+
+        .badge {
+            display: inline-block;
+            background: rgba(255, 255, 255, 0.22);
+            backdrop-filter: blur(6px);
+            padding: 6px 16px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+
+        .quest-header h1 {
+            font-size: clamp(1.5rem, 4vw, 2.3rem);
+            font-weight: 900;
+            text-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
+        }
+
+        .stats-bar {
+            display: flex;
+            justify-content: center;
+            gap: 12px;
+            margin-top: 14px;
+            flex-wrap: wrap;
+        }
+
+        .stat-pill {
+            background: #ffffff;
+            color: var(--text-dark);
+            padding: 8px 18px;
+            border-radius: 50px;
+            font-weight: 800;
+            font-size: 1rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+        }
+
+        .score-pill {
+            background: #fde047;
+            color: #713f12;
+        }
+
+        .progress-track {
+            background: rgba(255, 255, 255, 0.3);
+            height: 12px;
+            border-radius: 50px;
+            margin-top: 14px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #fde047, #4ade80);
+            border-radius: 50px;
+            transition: width 0.4s ease;
+        }
+
+        /* Картки */
+        .card {
+            background: var(--card-bg);
+            border-radius: var(--radius);
+            padding: 24px;
+            margin-bottom: 20px;
+            box-shadow: 0 12px 30px rgba(30, 27, 75, 0.22);
+            transition: opacity 0.3s ease, transform 0.3s ease;
+        }
+
+        .alert-banner {
+            background: #fee2e2;
+            color: #b91c1c;
+            font-weight: 900;
+            text-align: center;
+            padding: 10px;
+            border-radius: 12px;
+            margin-bottom: 16px;
+            border: 2px dashed #ef4444;
+        }
+
+        .story-box p {
+            margin-bottom: 12px;
+            font-size: 1.05rem;
+        }
+
+        .rules-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 10px;
+            margin: 18px 0;
+        }
+
+        .rule-item {
+            background: #f3e8ff;
+            padding: 12px;
+            border-radius: 14px;
+            text-align: center;
+            font-size: 0.95rem;
+            border: 2px solid #d8b4fe;
+        }
+
+        .student-input-group {
+            margin: 20px 0;
+        }
+
+        .student-input-group label {
+            display: block;
+            font-weight: 800;
+            margin-bottom: 8px;
+            font-size: 1.05rem;
+        }
+
+        .student-input-group input {
+            width: 100%;
+            padding: 14px 16px;
+            border: 3px solid #c4b5fd;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-family: inherit;
+            outline: none;
+        }
+
+        .student-input-group input:focus {
+            border-color: var(--primary);
+        }
+
+        /* Кнопки */
+        .btn {
+            display: inline-block;
+            width: 100%;
+            padding: 15px 22px;
+            border: none;
+            border-radius: 16px;
+            font-family: inherit;
+            font-size: 1.1rem;
+            font-weight: 900;
+            cursor: pointer;
+            transition: transform 0.15s, box-shadow 0.15s;
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #f97316, #ec4899);
+            color: #fff;
+            box-shadow: 0 6px 18px rgba(236, 72, 153, 0.4);
+        }
+
+        .btn-unlock {
+            background: linear-gradient(90deg, #06b6d4, #3b82f6);
+            color: #fff;
+            margin-top: 14px;
+            box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
+        }
+
+        .btn-next {
+            background: #10b981;
+            color: #fff;
+            margin-top: 12px;
+        }
+
+        .btn-send {
+            background: linear-gradient(90deg, #8b5cf6, #ec4899);
+            color: #fff;
+            box-shadow: 0 6px 20px rgba(139, 92, 246, 0.4);
+        }
+
+        /* Теорія */
+        .theory-card {
+            border-top: 8px solid var(--accent-cyan);
+            background: #f0f9ff;
+        }
+
+        .step-label {
+            display: inline-block;
+            background: #0284c7;
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 800;
+            padding: 4px 12px;
+            border-radius: 50px;
+            margin-bottom: 10px;
+        }
+
+        .practice-label {
+            background: var(--accent-orange);
+        }
+
+        .theory-card h2 {
+            font-size: 1.35rem;
+            margin-bottom: 12px;
+            color: #0c4a6e;
+        }
+
+        .theory-content p {
+            margin-bottom: 10px;
+            font-size: 1.02rem;
+        }
+
+        /* Блокування практики до читання теорії */
+        .practice-card {
+            border-top: 8px solid var(--accent-orange);
+        }
+
+        .practice-card.locked {
+            opacity: 0.45;
+            pointer-events: none;
+            filter: grayscale(40%);
+        }
+
+        .task-prompt {
+            background: #fff7ed;
+            border-left: 5px solid var(--accent-orange);
+            padding: 12px 16px;
+            border-radius: 10px;
+            font-weight: 700;
+            margin-bottom: 16px;
+        }
+
+        /* СИМУЛЯТОР РЕДАКТОРА ПРЕЗЕНТАЦІЙ */
+        .simulator-window {
+            border: 3px solid #cbd5e1;
+            border-radius: 16px;
+            overflow: hidden;
+            background: #f8fafc;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+            margin-bottom: 16px;
+        }
+
+        .sim-titlebar {
+            background: #b91c1c;
+            color: #fff;
+            padding: 8px 14px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 0.85rem;
+            font-weight: 700;
+            gap: 8px;
+        }
+
+        .sim-dots {
+            display: flex;
+            gap: 6px;
+        }
+
+        .dot {
+            width: 11px;
+            height: 11px;
+            border-radius: 50%;
+            display: inline-block;
+        }
+        .dot.red { background: #fca5a5; }
+        .dot.yellow { background: #fde047; }
+        .dot.green { background: #86efac; }
+
+        .sim-f5-btn {
+            background: #fde047;
+            color: #713f12;
+            border: none;
+            border-radius: 8px;
+            padding: 4px 10px;
+            font-weight: 900;
+            cursor: pointer;
+            font-family: inherit;
+            white-space: nowrap;
+        }
+
+        .sim-ribbon-tabs {
+            background: #fee2e2;
+            display: flex;
+            overflow-x: auto;
+            border-bottom: 1px solid #fecaca;
+        }
+
+        .tab-btn {
+            background: transparent;
+            border: none;
+            padding: 8px 14px;
+            font-family: inherit;
+            font-weight: 800;
+            font-size: 0.9rem;
+            color: #7f1d1d;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+
+        .tab-btn.active {
+            background: #ffffff;
+            color: #b91c1c;
+            border-radius: 8px 8px 0 0;
+        }
+
+        .sim-toolbar {
+            background: #ffffff;
+            padding: 10px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            border-bottom: 2px solid #e2e8f0;
+        }
+
+        .tool-btn {
+            background: #f1f5f9;
+            border: 2px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 7px 12px;
+            font-family: inherit;
+            font-weight: 700;
+            font-size: 0.88rem;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .tool-btn:hover {
+            background: #e0e7ff;
+            border-color: #6366f1;
+        }
+
+        .highlight-tool {
+            background: #fef9c3;
+            border-color: #eab308;
+        }
+
+        .sim-workspace {
+            display: flex;
+            min-height: 230px;
+        }
+
+        .sim-sidebar {
+            width: 115px;
+            background: #e2e8f0;
+            padding: 10px;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            border-right: 2px solid #cbd5e1;
+        }
+
+        .slide-thumb {
+            background: #fff;
+            border: 2px solid #94a3b8;
+            border-radius: 8px;
+            padding: 6px;
+            font-size: 0.75rem;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .slide-thumb.active {
+            border-color: #f97316;
+            box-shadow: 0 0 0 2px #fed7aa;
+        }
+
+        .thumb-num {
+            font-weight: 900;
+            color: #64748b;
+        }
+
+        .sim-canvas-area {
+            flex: 1;
+            padding: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: #cbd5e1;
+        }
+
+        .slide-stage {
+            width: 100%;
+            max-width: 520px;
+            min-height: 190px;
+            background: #ffffff;
+            border-radius: 12px;
+            padding: 18px;
+            box-shadow: 0 6px 16px rgba(0, 0, 0, 0.15);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            transition: all 0.3s ease;
+        }
+
+        /* Ефекти всередині слайда симулятора */
+        .slide-stage.theme-neon {
+            background: linear-gradient(135deg, #1e1b4b, #4c1d95);
+            color: #fde047;
+            border: 3px solid #38bdf8;
+        }
+
+        .slide-stage.fullscreen-flash {
+            transform: scale(1.03);
+            box-shadow: 0 0 25px #fde047;
+        }
+
+        .slide-header-box {
+            font-size: 1.2rem;
+            font-weight: 900;
+            border-bottom: 2px dashed #cbd5e1;
+            padding-bottom: 6px;
+            margin-bottom: 10px;
+        }
+
+        .junk-header {
+            color: #dc2626;
+        }
+
+        .sim-slide-input {
+            width: 100%;
+            padding: 10px;
+            margin-bottom: 10px;
+            border: 2px dashed #6366f1;
+            border-radius: 8px;
+            font-family: inherit;
+            text-align: center;
+        }
+
+        .title-inp {
+            font-size: 1.15rem;
+            font-weight: 900;
+        }
+
+        .compare-cols {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .comp-col {
+            border: 2px dashed #3b82f6;
+            background: #eff6ff;
+            padding: 20px 10px;
+            text-align: center;
+            border-radius: 8px;
+            font-weight: 800;
+        }
+
+        .placeholder-box {
+            border: 2px dashed #94a3b8;
+            border-radius: 10px;
+            padding: 14px;
+            text-align: center;
+            background: #f8fafc;
+        }
+
+        .placeholder-icons {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 10px;
+            flex-wrap: wrap;
+        }
+
+        .ph-btn {
+            background: #e0f2fe;
+            border: 2px solid #0284c7;
+            border-radius: 10px;
+            padding: 8px 12px;
+            font-weight: 800;
+            cursor: pointer;
+            font-family: inherit;
+        }
+
+        .inserted-pic-box {
+            background: #dcfce7;
+            border: 2px solid #16a34a;
+            color: #15803d;
+            padding: 18px;
+            border-radius: 10px;
+            text-align: center;
+            font-weight: 900;
+        }
+
+        .dark-bg-slide {
+            background: #1e3a8a;
+            padding: 14px;
+            border-radius: 10px;
+        }
+
+        .unreadable-text {
+            color: #1d4ed8;
+            font-size: 0.72rem;
+        }
+
+        .readable-text {
+            color: #ffffff;
+            font-size: 1.15rem;
+            font-weight: 800;
+        }
+
+        .wall-of-text {
+            font-size: 0.8rem;
+            color: #475569;
+            background: #f1f5f9;
+            padding: 8px;
+            border-radius: 8px;
+        }
+
+        /* Варіанти відповідей */
+        .interaction-panel {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .option-btn {
+            background: #f8fafc;
+            border: 3px solid #cbd5e1;
+            border-radius: 14px;
+            padding: 14px 16px;
+            text-align: left;
+            font-family: inherit;
+            font-size: 1rem;
+            font-weight: 800;
+            cursor: pointer;
+            transition: all 0.15s;
+        }
+
+        .option-btn:hover:not(:disabled) {
+            border-color: var(--primary);
+            background: #f5f3ff;
+        }
+
+        /* Зворотний зв'язок */
+        .feedback-box {
+            margin-top: 16px;
+            padding: 14px 16px;
+            border-radius: 14px;
+            font-weight: 700;
+        }
+
+        .feedback-box.success {
+            background: #dcfce7;
+            border: 2px solid #22c55e;
+            color: #14532d;
+        }
+
+        .feedback-box.error {
+            background: #fee2e2;
+            border: 2px solid #ef4444;
+            color: #7f1d1d;
+        }
+
+        .hint-text {
+            margin-top: 8px;
+            background: #fef9c3;
+            color: #854d0e;
+            padding: 8px 12px;
+            border-radius: 8px;
+        }
+
+        /* Фінальний екран */
+        .result-card {
+            text-align: center;
+        }
+
+        .trophy-icon {
+            font-size: 3.5rem;
+            margin-bottom: 10px;
+        }
+
+        .final-student {
+            font-size: 1.15rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 8px 0 16px;
+        }
+
+        .final-score-circle {
+            width: 140px;
+            height: 140px;
+            margin: 0 auto 18px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #fde047, #f97316);
+            color: #fff;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 10px 25px rgba(249, 115, 22, 0.4);
+        }
+
+        .final-score-circle span {
+            font-size: 2.8rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .final-verdict {
+            font-size: 1.1rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+        }
+
+        .form-status {
+            margin-top: 14px;
+            font-weight: 800;
+            font-size: 1.05rem;
+        }
+
+        /* Адаптація для смартфонів */
+        @media (max-width: 600px) {
+            body {
+                padding: 10px;
+            }
+            .card {
+                padding: 16px;
+            }
+            .sim-workspace {
+                flex-direction: column;
+            }
+            .sim-sidebar {
+                width: 100%;
+                flex-direction: row;
+                overflow-x: auto;
+                border-right: none;
+                border-bottom: 2px solid #cbd5e1;
+            }
+            .slide-thumb {
+                min-width: 95px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <!-- Шапка квесту -->
+    <header class="quest-header">
+        <div class="badge">🎮 Інформатика • 5 клас</div>
+        <h1>🚀 Місія: Врятувати Презентацію!</h1>
+        <div class="stats-bar" id="statsBar" style="display: none;">
+            <div class="stat-pill">📍 Етап: <span id="stageNum">1</span> / 12</div>
+            <div class="stat-pill score-pill">⭐ Бали: <span id="scoreVal">0</span> / 12</div>
+        </div>
+        <div class="progress-track" id="progressTrack" style="display: none;">
+            <div class="progress-fill" id="progressFill"></div>
+        </div>
+    </header>
+
+    <!-- Екран 1: Вступна проблема -->
+    <section class="card intro-card" id="introScreen">
+        <div class="alert-banner">🚨 ТЕРМІНОВЕ ПОВІДОМЛЕННЯ ЗІ ШКІЛЬНОЇ СТУДІЇ! 🚨</div>
+        <div class="story-box">
+            <p>Привіт, юний цифровий рятівнику! 👋</p>
+            <p>Завтра у нашій школі великий <strong>Фестиваль науки</strong>, але підступний <strong>Вірус-Баламут 👾</strong> проник у комп’ютер і зіпсував головну презентацію: зникли заголовки, поламалися макети, а текст став зовсім нечитабельним!</p>
+            <p>Твоє завдання — пройти <strong>12 етапів</strong> у симуляторі редактора презентацій та відновити виступ. Кожен етап має <strong>секретний ключ-теорію 🔑</strong>: уважно прочитай її, щоб розблокувати практику!</p>
+        </div>
+
+        <div class="rules-grid">
+            <div class="rule-item">🥇 <strong>1-ша спроба:</strong> +1 бал</div>
+            <div class="rule-item">🥈 <strong>2-га спроба:</strong> +0,5 бала</div>
+            <div class="rule-item">💡 <strong>3+ спроба:</strong> підказка (0 балів)</div>
+        </div>
+
+        <div class="student-input-group">
+            <label for="studentName">✍️ Введи своє прізвище, ім'я та клас:</label>
+            <input type="text" id="studentName" placeholder="Наприклад: Коваленко Артем, 5-А" required>
+        </div>
+
+        <button class="btn btn-primary" onclick="startQuest()">Розпочати місію! 🚀</button>
+    </section>
+
+    <!-- Екран 2: Ігровий процес (Теорія -> Практика в симуляторі) -->
+    <main id="questScreen" style="display: none;">
+        
+        <!-- Крок А: Теоретичний ключ -->
+        <section class="card theory-card" id="theoryCard">
+            <div class="step-label">🔑 КРОК 1: ТЕОРЕТИЧНИЙ КЛЮЧ ЕТАПУ <span id="theoryStageNum">1</span></div>
+            <h2 id="theoryTitle">Заголовок теорії</h2>
+            <div class="theory-content" id="theoryText"></div>
+            <button class="btn btn-unlock" id="unlockPracticeBtn" onclick="unlockPractice()">
+                🔓 Ключ отримано! Перейти до симулятора ➡️
+            </button>
+        </section>
+
+        <!-- Крок Б: Практичне завдання + Інтерактивний симулятор -->
+        <section class="card practice-card locked" id="practiceCard">
+            <div class="step-label practice-label">💻 КРОК 2: ПРАКТИКА У СИМУЛЯТОРІ ПРЕЗЕНТАЦІЙ</div>
+            <div class="task-prompt" id="taskPrompt">Опис завдання...</div>
+
+            <!-- Вбудований симулятор редактора презентацій -->
+            <div class="simulator-window">
+                <div class="sim-titlebar">
+                    <div class="sim-dots">
+                        <span class="dot red"></span>
+                        <span class="dot yellow"></span>
+                        <span class="dot green"></span>
+                    </div>
+                    <div class="sim-filename" id="simFileName">📄 Фестиваль_Науки.pptx — Редактор</div>
+                    <button class="sim-f5-btn" onclick="simAction('f5')" title="Запустити показ слайдів">▶️ F5</button>
+                </div>
+
+                <!-- Стрічка вкладок (Ribbon) -->
+                <div class="sim-ribbon-tabs">
+                    <button class="tab-btn active" data-tab="file" onclick="switchSimTab('file')">Файл</button>
+                    <button class="tab-btn" data-tab="home" onclick="switchSimTab('home')">Основне</button>
+                    <button class="tab-btn" data-tab="insert" onclick="switchSimTab('insert')">Вставлення</button>
+                    <button class="tab-btn" data-tab="design" onclick="switchSimTab('design')">Конструктор</button>
+                    <button class="tab-btn" data-tab="slideshow" onclick="switchSimTab('slideshow')">Показ слайдів</button>
+                </div>
+
+                <!-- Панель інструментів активної вкладки -->
+                <div class="sim-toolbar" id="simToolbar"></div>
+
+                <!-- Робоча область редактора -->
+                <div class="sim-workspace">
+                    <!-- Ліва панель ескізів слайдів -->
+                    <div class="sim-sidebar" id="simSidebar">
+                        <div class="slide-thumb active" id="thumb1">
+                            <span class="thumb-num">1</span>
+                            <div class="thumb-preview">Титульний</div>
+                        </div>
+                        <div class="slide-thumb" id="thumb2">
+                            <span class="thumb-num">2</span>
+                            <div class="thumb-preview">Космос</div>
+                        </div>
+                        <div class="slide-thumb" id="thumb3">
+                            <span class="thumb-num">3</span>
+                            <div class="thumb-preview">Фізика</div>
+                        </div>
+                    </div>
+
+                    <!-- Полотно слайда -->
+                    <div class="sim-canvas-area">
+                        <div class="slide-stage" id="slideStage"></div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Панель варіантів / підтвердження дії -->
+            <div class="interaction-panel" id="interactionPanel"></div>
+
+            <!-- Повідомлення про результат спроби -->
+            <div class="feedback-box" id="feedbackBox" style="display: none;"></div>
+        </section>
+    </main>
+
+    <!-- Екран 3: Фінал та відправка на Formspree -->
+    <section class="card result-card" id="resultScreen" style="display: none;">
+        <div class="trophy-icon">🏆🎉</div>
+        <h2>Місію виконано! Презентацію врятовано!</h2>
+        <p class="final-student" id="finalStudentInfo"></p>
+        
+        <div class="final-score-circle">
+            <span id="finalScoreDisplay">0</span>
+            <small>з 12 балів</small>
+        </div>
+
+        <p class="final-verdict" id="finalVerdict"></p>
+
+        <form id="formspreeForm" action="https://formspree.io/f/mrppnlla" method="POST">
+            <input type="hidden" name="Учень" id="formStudent">
+            <input type="hidden" name="Оцінка_бали" id="formScore">
+            <input type="hidden" name="Деталі_проходження" id="formDetails">
+            
+            <button type="submit" class="btn btn-send" id="submitBtn">
+                📨 Надіслати результат вчителю
+            </button>
+        </form>
+        <div id="formStatus" class="form-status"></div>
+    </section>
+</div>
+
+<script>
+const questStages = [
+    {
+        id: 1,
+        title: "Що таке комп'ютерна презентація та її види?",
+        theory: `
+            <p>📢 <strong>Презентація</strong> — це публічне представлення певних відомостей перед аудиторією.</p>
+            <p>💻 <strong>Комп’ютерна презентація</strong> — це набір слайдів (<em>слайдова презентація</em>) або відеофільм (<em>потокова презентація</em>), створений за допомогою комп'ютера для показу тексту, зображень, звуку та відео.</p>
+            <p>🛠️ Програми для створення презентацій називають <strong>редакторами презентацій</strong> (наприклад, <em>Microsoft PowerPoint</em> або <em>LibreOffice Impress</em>).</p>
+        `,
+        prompt: "👾 Вірус заблокував вхід у програму! Обери правильний тип презентації, який складається з набору окремих слайдів для виступу, та вкажи програму-редактор.",
+        tab: "file",
+        mode: "quiz",
+        slideHTML: `
+            <div style="text-align:center;">
+                <h3>🔒 Систему заблоковано Вірусом!</h3>
+                <p>Вкажи, з чим ми працюємо, щоб відкрити файл проєкту.</p>
+            </div>
+        `,
+        options: [
+            { text: "📊 Слайдова презентація у редакторі Microsoft PowerPoint", correct: true },
+            { text: "🎬 Потокова презентація у графічному редакторі Paint", correct: false },
+            { text: "📝 Текстовий документ у програмі Блокнот", correct: false }
+        ],
+        hint: "💡 Підказка: презентація з набору слайдів називається слайдовою, а створюють її в PowerPoint або Impress."
+    },
+    {
+        id: 2,
+        title: "Головний слайд — Титульний!",
+        theory: `
+            <p>📄 Основними об'єктами слайдової презентації є <strong>слайди</strong> (від англ. <em>slide</em> — ковзати).</p>
+            <p>🥇 Перший слайд презентації називається <strong>титульним слайдом</strong>. На ньому обов'язково розміщують <strong>назву презентації</strong> та <strong>відомості про автора</strong> (або дату виступу).</p>
+        `,
+        prompt: "👾 Титульний слайд порожній! Введи назву презентації «Фестиваль науки» та своє авторство у текстові поля прямо на слайді в симуляторі, а потім натисни «Перевірити титульний слайд».",
+        tab: "home",
+        mode: "title_input",
+        slideHTML: `
+            <div>
+                <input type="text" id="simTitleInput" class="sim-slide-input title-inp" placeholder="Клацни та введи заголовок: Фестиваль науки">
+                <input type="text" id="simSubInput" class="sim-slide-input" placeholder="Введи підзаголовок: Автор (твоє ім'я)">
+            </div>
+        `,
+        hint: "💡 Підказка: заповни обидва поля на слайді — верхнє (назва) та нижнє (автор)."
+    },
+    {
+        id: 3,
+        title: "Властивості та макет (розмітка) слайда",
+        theory: `
+            <p>🧩 Кожен слайд має свої <strong>властивості</strong>: порядковий номер, колір тла (фону), наявність фонового зображення та <strong>макет</strong>.</p>
+            <p>📐 <strong>Макет (розмітка) слайда</strong> — це схема розміщення текстових, графічних та інших об'єктів на слайді (наприклад: <em>Титульний слайд</em>, <em>Назва та вміст</em>, <em>Два об'єкти</em>, <em>Порівняння</em>, <em>Пустий слайд</em>).</p>
+        `,
+        prompt: "👾 На слайді №2 потрібно порівняти два винаходи поруч, але зараз там «Пустий слайд». Натисни на вкладці «Основне» кнопку «📐 Розмітка: Порівняння»!",
+        tab: "home",
+        mode: "toolbar_action",
+        expectedAction: "layout_compare",
+        slideHTML: `
+            <div style="text-align:center;">
+                <p><strong>Макет: Пустий слайд</strong></p>
+                <p>Тут немає місць для порівняння двох об'єктів 😢</p>
+            </div>
+        `,
+        hint: "💡 Підказка: у верхній панелі інструментів симулятора натисни кнопку «📐 Розмітка: Порівняння»."
+    },
+    {
+        id: 4,
+        title: "Додавання нового слайда",
+        theory: `
+            <p>➕ Створення презентації полягає в додаванні нових слайдів та наповненні їх об'єктами.</p>
+            <p>🧭 Алгоритм додавання нового слайда: вкладка <strong>Основне</strong> ➡️ група <strong>Слайди</strong> ➡️ кнопка <strong>Створити слайд</strong> ➡️ вибрати потрібний макет.</p>
+        `,
+        prompt: "👾 Вірус видалив 4-й слайд про робототехніку! Натисни на панелі симулятора кнопку «➕ Створити слайд», щоб додати новий слайд до презентації.",
+        tab: "home",
+        mode: "toolbar_action",
+        expectedAction: "add_slide",
+        slideHTML: `
+            <div class="slide-header-box">Слайд 3: Цікава фізика</div>
+            <div>Досліди з електрикою та магнетизмом ⚡</div>
+        `,
+        hint: "💡 Підказка: знайди кнопку «➕ Створити слайд» на панелі інструментів вкладки «Основне»."
+    },
+    {
+        id: 5,
+        title: "Покажчики місця заповнення та об'єкти",
+        theory: `
+            <p>🖼️ На слайдах з макетами (крім макета <em>Пустий слайд</em>) є текстові поля та <strong>покажчики місця заповнення</strong>.</p>
+            <p>✨ У покажчик місця заповнення можна вставити: <strong>таблицю</strong>, <strong>діаграму</strong>, <strong>рисунок SmartArt</strong>, <strong>3D-модель</strong>, <strong>зображення</strong>, <strong>відео</strong> або <strong>піктограму</strong>.</p>
+        `,
+        prompt: "👾 На слайді про космос не вистачає ілюстрації! Клацни на іконку «🖼️ Зображення» всередині покажчика місця заповнення прямо на слайді.",
+        tab: "insert",
+        mode: "placeholder_click",
+        slideHTML: `
+            <div class="slide-header-box">Дослідження Сонячної системи</div>
+            <div class="placeholder-box">
+                <p>Покажчик місця заповнення — обери об'єкт для вставки:</p>
+                <div class="placeholder-icons">
+                    <button class="ph-btn" onclick="wrongPlaceholder('таблицю')">📊 Таблиця</button>
+                    <button class="ph-btn" onclick="correctPlaceholder()">🖼️ Зображення</button>
+                    <button class="ph-btn" onclick="wrongPlaceholder('діаграму')">📈 Діаграма</button>
+                </div>
+            </div>
+        `,
+        hint: "💡 Підказка: натисни прямо на кнопку «🖼️ Зображення» у рамці в центрі слайда."
+    },
+    {
+        id: 6,
+        title: "Копіювання та видалення слайдів",
+        theory: `
+            <p>📋 Якщо потрібно створити схожий слайд, його можна скопіювати: викликати контекстне меню ескізу слайда на лівій панелі та обрати <strong>Дублювати слайд</strong>.</p>
+            <p>🗑️ Щоб прибрати зайвий слайд, треба виділити його ескіз і натиснути клавішу <strong>Delete</strong> (або команду <em>Видалити слайд</em>).</p>
+        `,
+        prompt: "👾 Вірус створив зайвий дублікат слайда з помилками («Слайд-сміття 🗑️»)! Натисни на кнопку видалення цього зайвого слайда.",
+        tab: "home",
+        mode: "toolbar_action",
+        expectedAction: "delete_junk",
+        slideHTML: `
+            <div class="slide-header-box junk-header">⚠️ Слайд-сміття №5 (Дублікат з вірусом)</div>
+            <div>Абракадабра 12345 ### Вірус тут був!</div>
+        `,
+        hint: "💡 Підказка: скористайся кнопкою «🗑️ Видалити слайд (Delete)» на панелі інструментів."
+    },
+    {
+        id: 7,
+        title: "Теми оформлення та єдиний стиль",
+        theory: `
+            <p>🎨 <strong>Тема оформлення</strong> визначає колір фону, шрифти, кольори символів та розміщення полів для всієї презентації одразу.</p>
+            <p>🖌️ Вибрати тему можна на вкладці <strong>Конструктор</strong> у групі <strong>Теми</strong>, а змінити кольорову гаму — у групі <strong>Варіанти</strong>. Важлива вимога: <strong>усі слайди мають бути оформлені в одному стилі</strong>!</p>
+        `,
+        prompt: "👾 Усі слайди зараз нудні й сірі! Застосуй яскраву тему оформлення «🎨 Тема: Космос-Неон» на вкладці «Конструктор».",
+        tab: "design",
+        mode: "toolbar_action",
+        expectedAction: "apply_theme",
+        slideHTML: `
+            <div class="slide-header-box">Наші наукові відкриття</div>
+            <div>• Сонячна енергія ☀️<br>• Екологія планети 🌍<br>• Роботи-помічники 🤖</div>
+        `,
+        hint: "💡 Підказка: натисни кнопку «🎨 Тема: Космос-Неон» на панелі вкладки «Конструктор»."
+    },
+    {
+        id: 8,
+        title: "Правило контрасту та розмір шрифту",
+        theory: `
+            <p>👀 Щоб глядачам було легко читати текст зі слайда, діють суворі вимоги:</p>
+            <p>📏 <strong>Розмір символів</strong> має бути <strong>не менше ніж 24</strong> пункти.</p>
+            <p>🌗 Колір тексту повинен бути <strong>контрастним</strong> до кольору фону (наприклад, світлий текст на темному фоні або темний на світлому).</p>
+        `,
+        prompt: "👾 Вірус зробив текст дрібним (12 пт) і темно-синім на синьому фоні — нічого не видно! Налаштуй розмір шрифту 28 пт та білий контрастний колір.",
+        tab: "home",
+        mode: "toolbar_action",
+        expectedAction: "fix_contrast",
+        slideHTML: `
+            <div class="dark-bg-slide">
+                <div class="slide-header-box" style="color: #fff;">Чому світяться зорі?</div>
+                <p id="badContrastText" class="unreadable-text">Зорі — це велетенські розжарені газові кулі, у надрах яких відбуваються термоядерні реакції.</p>
+            </div>
+        `,
+        hint: "💡 Підказка: натисни на панелі кнопку «🔠 Шрифт 28 пт + Білий контраст»."
+    },
+    {
+        id: 9,
+        title: "Скільки тексту має бути на слайді?",
+        theory: `
+            <p>✂️ Слайд — не сторінка підручника! Текст на слайді повинен містити <strong>не більше ніж 6–8 рядків</strong> і подаватися <strong>короткими фразами</strong> (основні поняття).</p>
+            <p>🖼️ Зображення мають ілюструвати текст і не містити занадто дрібних деталей, а анімація повинна бути <strong>доцільною</strong>, щоб не відволікати увагу.</p>
+        `,
+        prompt: "👾 На слайді величезна «стіна тексту» на 20 рядків! Обери правильний варіант виправлення слайда за вимогами оформлення.",
+        tab: "home",
+        mode: "quiz",
+        slideHTML: `
+            <div class="slide-header-box">Історія робототехніки</div>
+            <div class="wall-of-text">Слово «робот» придумав чеський письменник Карел Чапек у 1920 році у своїй п'єсі R.U.R., і відтоді інженери всього світу почали створювати механічні пристрої, які здатні виконувати складні операції замість людей на заводах, у космосі, під водою та навіть у медицині під час надточних операцій...</div>
+        `,
+        options: [
+            { text: "✂️ Скоротити до 4–5 коротких тез (до 6–8 рядків) і додати фото робота", correct: true },
+            { text: "🔍 Зменшити шрифт до 10 пт, щоб помістилося ще більше тексту", correct: false },
+            { text: "🎆 Додати 15 різних анімацій обертання та блимання до кожного слова", correct: false }
+        ],
+        hint: "💡 Підказка: на слайді має бути не більше 6–8 рядків тексту короткими фразами."
+    },
+    {
+        id: 10,
+        title: "Етапи створення презентації та доброчесність",
+        theory: `
+            <p>🗺️ Створення презентації відбувається у <strong>4 послідовні етапи</strong>:</p>
+            <p>1️⃣ Визначення мети та цільової аудиторії ➡️ 2️⃣ Пошук і відбір матеріалів ➡️ 3️⃣ Визначення структури презентації ➡️ 4️⃣ Створення презентації в редакторі.</p>
+            <p>©️ Для дотримання <strong>академічної доброчесності</strong> обов'язково вказують <strong>посилання на джерела</strong> використаних матеріалів!</p>
+        `,
+        prompt: "👾 У фінальному слайді переплутано порядок етапів створення презентації! Вкажи правильну послідовність кроків.",
+        tab: "home",
+        mode: "quiz",
+        slideHTML: `
+            <div class="slide-header-box">Пам'ятка творця презентацій</div>
+            <div>❓ З чого почати роботу над новим проєктом?</div>
+        `,
+        options: [
+            { text: "1. Мета ➡️ 2. Пошук матеріалів ➡️ 3. Структура ➡️ 4. Створення в редакторі", correct: true },
+            { text: "1. Створення в редакторі ➡️ 2. Пошук матеріалів ➡️ 3. Визначення мети", correct: false },
+            { text: "1. Вибір анімації ➡️ 2. Показ слайдів ➡️ 3. Визначення структури", correct: false }
+        ],
+        hint: "💡 Підказка: спочатку завжди визначають мету (для кого і навіщо), потім шукають матеріали, планують структуру і лише в кінці створюють слайди."
+    },
+    {
+        id: 11,
+        title: "Збереження файлу презентації",
+        theory: `
+            <p>💾 Щоб не втратити створену презентацію, її потрібно зберегти на носій даних:</p>
+            <p>📂 Алгоритм: <strong>Файл</strong> ➡️ <strong>Зберегти</strong> ➡️ <strong>Огляд</strong> ➡️ вибрати папку ➡️ ввести ім'я файлу ➡️ натиснути <strong>Зберегти</strong>.</p>
+            <p>📑 Якщо потрібно зберегти файл під <em>новим іменем</em> або в <em>іншій папці</em>, обирають команду <strong>Зберегти як</strong>.</p>
+        `,
+        prompt: "👾 Усі слайди відновлено! Збережи презентацію під новим іменем «Фестиваль_Готово.pptx» за допомогою команди «Зберегти як» на вкладці «Файл».",
+        tab: "file",
+        mode: "toolbar_action",
+        expectedAction: "save_as",
+        slideHTML: `
+            <div class="slide-header-box">✅ Усі 6 слайдів готові!</div>
+            <div>Не забудь зберегти файл під новим іменем, щоб Вірус його не перезаписав! 💾</div>
+        `,
+        hint: "💡 Підказка: натисни кнопку «📑 Зберегти як (Фестиваль_Готово.pptx)» на панелі вкладки «Файл»."
+    },
+    {
+        id: 12,
+        title: "Запуск показу (демонстрації) презентації",
+        theory: `
+            <p>🎬 Після створення презентації запускають її <strong>демонстрацію (показ слайдів)</strong> на моніторі, телевізорі або через мультимедійний проєктор на великому екрані.</p>
+            <p>⌨️ Щоб запустити показ <strong>з першого слайда</strong>, натискають клавішу <strong>F5</strong> або виконують: <strong>Показ слайдів</strong> ➡️ <strong>З початку</strong> (а для запуску з вибраного слайда — кнопку <em>З поточного слайда</em>).</p>
+        `,
+        prompt: "👾 Фінальний крок! Запусти показ врятованої презентації з першого слайда: натисни кнопку «▶️ З початку (F5)» на панелі вкладки «Показ слайдів» або кнопку F5 у верхньому кутку вікна!",
+        tab: "slideshow",
+        mode: "toolbar_action",
+        expectedAction: "f5",
+        slideHTML: `
+            <div style="text-align:center;">
+                <h2>🎉 Фестиваль науки 2026</h2>
+                <p>Презентацію успішно відновлено та оформлено за всіма правилами!</p>
+            </div>
+        `,
+        hint: "💡 Підказка: натисни кнопку «▶️ З початку (F5)»!"
+    }
+];
+
+let currentIdx = 0;
+let score = 0;
+let attempts = 0;
+let studentFullName = "";
+let resultsLog = [];
+
+function startQuest() {
+    const nameInput = document.getElementById("studentName").value.trim();
+    if (!nameInput) {
+        alert("✍️ Будь ласка, введи своє прізвище, ім'я та клас перед початком місії!");
+        document.getElementById("studentName").focus();
+        return;
+    }
+    studentFullName = nameInput;
+    document.getElementById("introScreen").style.display = "none";
+    document.getElementById("statsBar").style.display = "flex";
+    document.getElementById("progressTrack").style.display = "block";
+    document.getElementById("questScreen").style.display = "block";
+    loadStage(0);
+}
+
+function loadStage(index) {
+    currentIdx = index;
+    attempts = 0;
+    const stage = questStages[index];
+
+    document.getElementById("stageNum").textContent = stage.id;
+    document.getElementById("theoryStageNum").textContent = stage.id;
+    document.getElementById("progressFill").style.width = ((index) / questStages.length * 100) + "%";
+
+    document.getElementById("theoryTitle").textContent = stage.title;
+    document.getElementById("theoryText").innerHTML = stage.theory;
+    document.getElementById("unlockPracticeBtn").style.display = "inline-block";
+
+    const practiceCard = document.getElementById("practiceCard");
+    practiceCard.classList.add("locked");
+    document.getElementById("feedbackBox").style.display = "none";
+
+    document.getElementById("taskPrompt").textContent = stage.prompt;
+    document.getElementById("slideStage").innerHTML = stage.slideHTML;
+    switchSimTab(stage.tab);
+
+    const panel = document.getElementById("interactionPanel");
+    panel.innerHTML = "";
+
+    if (stage.mode === "quiz") {
+        stage.options.forEach(opt => {
+            const btn = document.createElement("button");
+            btn.className = "option-btn";
+            btn.textContent = opt.text;
+            btn.onclick = () => checkAnswer(opt.correct);
+            panel.appendChild(btn);
+        });
+    } else if (stage.mode === "title_input") {
+        const checkBtn = document.createElement("button");
+        checkBtn.className = "btn btn-primary";
+        checkBtn.textContent = "✅ Перевірити титульний слайд";
+        checkBtn.onclick = () => {
+            const t = document.getElementById("simTitleInput").value.trim();
+            const s = document.getElementById("simSubInput").value.trim();
+            checkAnswer(t.length >= 3 && s.length >= 2);
+        };
+        panel.appendChild(checkBtn);
+    }
+
+    window.scrollTo({ top: 0, behavior: "smooth" });
+}
+
+function unlockPractice() {
+    document.getElementById("unlockPracticeBtn").style.display = "none";
+    const practiceCard = document.getElementById("practiceCard");
+    practiceCard.classList.remove("locked");
+    practiceCard.scrollIntoView({ behavior: "smooth", block: "start" });
+}
+
+function switchSimTab(tabName) {
+    document.querySelectorAll(".tab-btn").forEach(btn => {
+        btn.classList.toggle("active", btn.dataset.tab === tabName);
+    });
+
+    const toolbar = document.getElementById("simToolbar");
+    const toolbarsHTML = {
+        file: `
+            <button class="tool-btn" onclick="simAction('open')">📂 Відкрити</button>
+            <button class="tool-btn" onclick="simAction('save')">💾 Зберегти</button>
+            <button class="tool-btn highlight-tool" onclick="simAction('save_as')">📑 Зберегти як (Фестиваль_Готово.pptx)</button>
+        `,
+        home: `
+            <button class="tool-btn" onclick="simAction('add_slide')">➕ Створити слайд</button>
+            <button class="tool-btn" onclick="simAction('layout_compare')">📐 Розмітка: Порівняння</button>
+            <button class="tool-btn" onclick="simAction('delete_junk')">🗑️ Видалити слайд (Delete)</button>
+            <button class="tool-btn" onclick="simAction('fix_contrast')">🔠 Шрифт 28 пт + Білий контраст</button>
+        `,
+        insert: `
+            <button class="tool-btn" onclick="simAction('insert_pic')">🖼️ Зображення</button>
+            <button class="tool-btn" onclick="simAction('insert_table')">📊 Таблиця</button>
+            <button class="tool-btn" onclick="simAction('insert_video')">🎬 Відео</button>
+        `,
+        design: `
+            <button class="tool-btn" onclick="simAction('apply_theme')">🎨 Тема: Космос-Неон</button>
+            <button class="tool-btn" onclick="simAction('theme_gray')">⬜ Тема: Сіра</button>
+        `,
+        slideshow: `
+            <button class="tool-btn highlight-tool" onclick="simAction('f5')">▶️ З початку (F5)</button>
+            <button class="tool-btn" onclick="simAction('current')">⏯️ З поточного слайда</button>
+        `
+    };
+    toolbar.innerHTML = toolbarsHTML[tabName] || "";
+}
+
+function simAction(action) {
+    const stage = questStages[currentIdx];
+    if (document.getElementById("practiceCard").classList.contains("locked")) {
+        alert("🔑 Спочатку натисни кнопку під теорією, щоб відкрити практику!");
+        return;
+    }
+
+    if (stage.mode !== "toolbar_action") {
+        if (action === "f5") alert("🖥️ Демонстрацію слайдів перевірено!");
+        return;
+    }
+
+    if (action === stage.expectedAction) {
+        if (action === "layout_compare") {
+            document.getElementById("slideStage").innerHTML = `
+                <div>
+                    <div class="slide-header-box">Порівняння винаходів</div>
+                    <div class="compare-cols">
+                        <div class="comp-col">📦 Об'єкт 1</div>
+                        <div class="comp-col">📦 Об'єкт 2</div>
+                    </div>
+                </div>
+            `;
+        } else if (action === "add_slide") {
+            const sidebar = document.getElementById("simSidebar");
+            if (!document.getElementById("thumb4")) {
+                sidebar.innerHTML += `
+                    <div class="slide-thumb active" id="thumb4">
+                        <span class="thumb-num">4</span>
+                        <div class="thumb-preview">Новий слайд</div>
+                    </div>
+                `;
+            }
+            document.getElementById("slideStage").innerHTML = `<div class="slide-header-box">Слайд 4: Новий слайд додано! ✨</div>`;
+        } else if (action === "delete_junk") {
+            document.getElementById("slideStage").innerHTML = `<div style="text-align:center;">✅ Зайвий слайд успішно видалено!</div>`;
+        } else if (action === "apply_theme") {
+            document.getElementById("slideStage").classList.add("theme-neon");
+        } else if (action === "fix_contrast") {
+            const txt = document.getElementById("badContrastText");
+            if (txt) txt.className = "readable-text";
+        } else if (action === "save_as") {
+            document.getElementById("simFileName").textContent = "📄 Фестиваль_Готово.pptx — Збережено ✅";
+        } else if (action === "f5") {
+            document.getElementById("slideStage").classList.add("fullscreen-flash");
+        }
+
+        checkAnswer(true);
+    } else {
+        checkAnswer(false);
+    }
+}
+
+function correctPlaceholder() {
+    document.getElementById("slideStage").innerHTML = `
+        <div class="slide-header-box">Дослідження Сонячної системи</div>
+        <div class="inserted-pic-box">🪐🚀✨ Зображення планети успішно вставлено!</div>
+    `;
+    checkAnswer(true);
+}
+
+function wrongPlaceholder(item) {
+    checkAnswer(false, `Ти вставив ${item}, а за завданням потрібне саме зображення!`);
+}
+
+function checkAnswer(isCorrect, customMsg = "") {
+    attempts++;
+    const stage = questStages[currentIdx];
+    const fb = document.getElementById("feedbackBox");
+    fb.style.display = "block";
+
+    if (isCorrect) {
+        let earned = 0;
+        let attemptText = "";
+        if (attempts === 1) {
+            earned = 1;
+            attemptText = "З 1-ї спроби! (+1 бал) 🌟";
+        } else if (attempts === 2) {
+            earned = 0.5;
+            attemptText = "З 2-ї спроби! (+0,5 бала) 👍";
+        } else {
+            earned = 0;
+            attemptText = "Виконано з підказкою (+0 балів) 💪";
+        }
+
+        score += earned;
+        document.getElementById("scoreVal").textContent = score;
+        resultsLog.push(`Етап ${stage.id}: ${earned} б. (спроб: ${attempts})`);
+
+        document.querySelectorAll(".option-btn, .ph-btn").forEach(b => b.disabled = true);
+
+        const isLast = currentIdx === questStages.length - 1;
+        fb.className = "feedback-box success";
+        fb.innerHTML = `
+            <div>🎉 <strong>Чудово!</strong> ${attemptText}</div>
+            <button class="btn btn-next" onclick="${isLast ? 'finishQuest()' : 'loadStage(' + (currentIdx + 1) + ')'}">
+                ${isLast ? '🏆 Завершити квест та побачити оцінку!' : 'Наступний етап ➡️'}
+            </button>
+        `;
+    } else {
+        fb.className = "feedback-box error";
+        let hintHTML = attempts >= 2 ? `<div class="hint-text">${stage.hint}</div>` : "";
+        fb.innerHTML = `
+            <div>❌ <strong>Ой, не зовсім так!</strong> ${customMsg} Спробуй ще раз (Спроба №${attempts}).</div>
+            ${hintHTML}
+        `;
+    }
+}
+
+function finishQuest() {
+    document.getElementById("questScreen").style.display = "none";
+    document.getElementById("progressFill").style.width = "100%";
+    document.getElementById("resultScreen").style.display = "block";
+
+    document.getElementById("finalStudentInfo").textContent = `👤 Учень/учениця: ${studentFullName}`;
+    document.getElementById("finalScoreDisplay").textContent = score;
+
+    let verdict = "";
+    if (score >= 10) verdict = "🌟 Неймовірно! Ти справжній майстер комп'ютерних презентацій!";
+    else if (score >= 7) verdict = "🚀 Класний результат! Ти впевнено володієш редактором презентацій!";
+    else verdict = "💡 Гарна робота! Ти врятував презентацію, але можеш повторити теорію для ще вищого балу!";
+    document.getElementById("finalVerdict").textContent = verdict;
+
+    document.getElementById("formStudent").value = studentFullName;
+    document.getElementById("formScore").value = `${score} / 12 балів`;
+    document.getElementById("formDetails").value = resultsLog.join(" | ");
+}
+
+document.getElementById("formspreeForm").addEventListener("submit", async function(e) {
+    e.preventDefault();
+    const btn = document.getElementById("submitBtn");
+    const status = document.getElementById("formStatus");
+    btn.disabled = true;
+    btn.textContent = "⏳ Надсилання...";
+
+    try {
+        const response = await fetch(this.action, {
+            method: "POST",
+            body: new FormData(this),
+            headers: { 'Accept': 'application/json' }
+        });
+        if (response.ok) {
+            status.innerHTML = "✅ <strong>Успішно надіслано вчителю!</strong> Молодець! 🎉";
+            status.style.color = "#059669";
+            btn.textContent = "✔️ Результат надіслано";
+        } else {
+            throw new Error("Помилка сервера");
+        }
+    } catch (err) {
+        status.innerHTML = "⚠️ Не вдалося надіслати автоматично. Зроби скріншот екрана та надішли вчителю!";
+        status.style.color = "#dc2626";
+        btn.disabled = false;
+        btn.textContent = "🔄 Спробувати ще раз";
+    }
+});
+</script>
+
+</body>
+</html>
